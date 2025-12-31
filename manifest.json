@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Doomer v29",
+  "version": "29.0.1",
+  "description": "The final cinema engine. Optimized.",
+  "permissions": ["activeTab", "scripting", "storage", "clipboardWrite"],
+  "action": { 
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["brainrot.mp4"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

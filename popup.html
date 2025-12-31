@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        width: 320px;
+        padding: 20px;
+        background: #090909;
+        color: #fff;
+        font-family: -apple-system, sans-serif;
+      }
+      .header {
+        margin-bottom: 20px;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: -0.5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .help-icon {
+        width: 20px; height: 20px; color: #555; cursor: pointer; position: relative;
+      }
+      .help-icon svg { width: 100%; height: 100%; fill: currentColor; }
+      .help-icon:hover { color: #fff; }
+
+      .tooltip {
+        display: none; position: absolute; top: 30px; right: 0;
+        background: #111; padding: 14px; border-radius: 10px; border: 1px solid #333;
+        width: 250px; z-index: 200; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+      }
+      .help-icon:hover .tooltip { display: block; }
+      .tip-sec { margin-bottom: 12px; }
+      .tip-title { font-size: 10px; color: #666; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; border-bottom: 1px solid #222; padding-bottom: 2px; }
+      .tip-row { font-size: 11px; color: #ccc; display: flex; justify-content: space-between; margin-bottom: 3px; }
+      .tip-key { font-weight: 700; color: #fff; background: #222; padding: 1px 5px; border-radius: 4px; }
+      .credits { font-size: 9px; color: #444; text-align: center; margin-top: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+      /* Stats Grid */
+      .stats-card {
+        background: #151515; border: 1px solid #222; border-radius: 16px;
+        padding: 16px; margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; position: relative;
+      }
+      .stat-item { text-align: center; }
+      .stat-val { font-size: 18px; font-weight: 800; color: #fff; }
+      .stat-lbl { font-size: 9px; color: #666; font-weight: 700; text-transform: uppercase; margin-top: 4px; }
+
+      .share-btn {
+        position: absolute; top: -10px; right: -10px; width: 24px; height: 24px;
+        background: #222; border: 1px solid #333; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; cursor: pointer; color: #888;
+      }
+      .share-btn:hover { color: #fff; background: #333; }
+
+      .chip-container { background: #1a1a1a; padding: 4px; border-radius: 10px; display: flex; margin-bottom: 15px; }
+      .chip { flex: 1; text-align: center; padding: 8px 0; font-size: 12px; color: #666; cursor: pointer; border-radius: 8px; transition: 0.2s; }
+      .chip.selected { background: #333; color: #fff; font-weight: 600; }
+
+      .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+      .label { font-size: 12px; color: #999; }
+      .switch { position: relative; width: 36px; height: 20px; }
+      .switch input { opacity: 0; width: 0; height: 0; }
+      .slider { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #222; border-radius: 20px; transition: 0.3s; }
+      .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: #555; border-radius: 50%; transition: 0.3s; }
+      input:checked + .slider { background-color: #fff; }
+      input:checked + .slider:before { transform: translateX(16px); background-color: #000; }
+      .range { width: 100px; accent-color: #fff; cursor: pointer; height: 4px; background: #333; border-radius: 2px; }
+
+      #btn { width: 100%; padding: 14px; background: #fff; color: #000; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; font-size: 13px; margin-top: 10px; }
+      #btn.active { background: #333; color: #fff; }
+
+      .bm-section { margin-top: 25px; border-top: 1px solid #222; padding-top: 15px; }
+      .bm-title { font-size: 11px; font-weight: 700; color: #555; margin-bottom: 10px; text-transform: uppercase; }
+      .bm-list { max-height: 180px; overflow-y: auto; }
+      .bm-item { display: flex; justify-content: space-between; align-items: center; background: #151515; padding: 10px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.2s; border: 1px solid #222; }
+      .bm-item:hover { background: #222; }
+      .bm-info { font-size: 12px; color: #ddd; font-weight: 500; }
+      .bm-del { color: #444; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 4px; margin-left: 10px; transition: 0.2s; }
+      .bm-del:hover { background: #330000; color: #ff4444; }
+      .bm-del svg { width: 12px; height: 12px; fill: currentColor; }
+      .bm-empty { font-size: 11px; color: #444; text-align: center; padding: 10px; }
+      #err { color: #ff4444; font-size: 11px; text-align: center; margin-top: 10px; display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      DOOMER
+     <div class="help-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+        <div class="tooltip">
+          
+          <div class="tip-sec">
+            <div class="tip-title">Controls</div>
+            <div class="tip-row"><span>Scroll / &uarr; &darr;</span><span class="tip-key">Next/Prev Chunk</span></div>
+            <div class="tip-row"><span>&larr; / &rarr;</span><span class="tip-key">Skip +/- 5s</span></div>
+            <div class="tip-row"><span>K / Click</span><span class="tip-key">Play / Pause</span></div>
+            <div class="tip-row"><span>Hold Click</span><span class="tip-key">2x Speed</span></div>
+            <div class="tip-row"><span>Esc</span><span class="tip-key">Exit</span></div>
+          </div>
+
+          <div class="tip-sec">
+            <div class="tip-title">Dock Interface</div>
+            <div class="tip-row"><span>Brain Icon</span><span class="tip-key">Brainrot Mode</span></div>
+            <div class="tip-row"><span>Loop Icon</span><span class="tip-key">Loop Segment</span></div>
+            <div class="tip-row"><span>Save Icon</span><span class="tip-key">Bookmark</span></div>
+            <div class="tip-row"><span>Speaker</span><span class="tip-key">Mute/Unmute</span></div>
+            <div class="tip-row"><span>Share Icon</span><span class="tip-key">Copy Timestamp</span></div>
+          </div>
+
+          <div class="tip-sec">
+            <div class="tip-title">Popup Settings</div>
+            <div class="tip-row"><span>Zen Mode</span><span class="tip-key">Hide UI (Show on Pause)</span></div>
+            <div class="tip-row"><span>Noir Mode</span><span class="tip-key">Grayscale Filter</span></div>
+            <div class="tip-row"><span>Fill Screen</span><span class="tip-key">Crop to Fill</span></div>
+            <div class="tip-row"><span>Shadow</span><span class="tip-key">Adjust Depth</span></div>
+          </div>
+
+          <div class="credits">Designed by Ayush</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <div class="share-btn" id="shareStats" title="Copy Stats">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </div>
+      <div class="stat-item"><div class="stat-val" id="s-today">0</div><div class="stat-lbl">Today</div></div>
+      <div class="stat-item"><div class="stat-val" id="s-life">0</div><div class="stat-lbl">Lifetime</div></div>
+      <div class="stat-item"><div class="stat-val" id="s-time">0m</div><div class="stat-lbl">Time</div></div>
+      <div class="stat-item"><div class="stat-val" id="s-sess">0</div><div class="stat-lbl">Sessions</div></div>
+    </div>
+
+    <div class="chip-container">
+      <div class="chip" data-val="30">30s</div>
+      <div class="chip" data-val="45">45s</div>
+      <div class="chip" data-val="60">60s</div>
+    </div>
+
+    <div class="row">
+      <div class="label">Fill Screen</div>
+      <label class="switch"><input type="checkbox" id="crop" /><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="label">Zen Mode</div>
+      <label class="switch"><input type="checkbox" id="zen" /><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="label">Noir Mode</div>
+      <label class="switch"><input type="checkbox" id="noir" /><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="label">Floating Button</div>
+      <label class="switch"><input type="checkbox" id="fab" /><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="label">Shadow</div>
+      <input type="range" id="shadow" class="range" min="0" max="2" step="0.1" />
+    </div>
+
+    <button id="btn">Activate</button>
+    <div id="err"></div>
+
+    <div class="bm-section">
+      <div class="bm-title">Bookmarks</div>
+      <div class="bm-list" id="bmList"></div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

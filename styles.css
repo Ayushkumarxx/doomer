@@ -1,0 +1,229 @@
+/* =========================================
+   DOOMER ENGINE STYLESHEET v40 (Optimized)
+   ========================================= */
+
+/* --- GLOBAL RESET --- */
+.doomer-reset {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  margin: 0; padding: 0;
+  -webkit-font-smoothing: antialiased;
+  --shadow-str: 1;
+}
+
+/* --- CINEMA BACKDROP --- */
+.doomer-backdrop {
+  position: fixed; top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #000000 95%);
+  z-index: 2147483647;
+  display: flex; justify-content: center; align-items: center;
+  opacity: 0; 
+  animation: doomer-fade 0.3s ease forwards;
+  will-change: opacity; /* GPU optimization */
+}
+@keyframes doomer-fade { to { opacity: 1; } }
+
+/* --- STAGE --- */
+.doomer-stage {
+  position: relative;
+  width: 550px; height: 92vh; max-height: 1000px;
+  display: flex; justify-content: center; align-items: center;
+  transition: opacity 0.3s ease;
+}
+@media (max-height: 800px) { .doomer-stage { width: 480px; height: 90vh; } }
+
+/* --- FRAME --- */
+.doomer-frame {
+  position: relative;
+  width: 100%; height: 100%;
+  background: #000;
+  border-radius: 20px;
+  box-shadow: 
+    0 0 0 1px rgba(255,255,255,0.1),
+    0 40px 100px -10px rgba(0,0,0, calc(1 * var(--shadow-str)));
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transform: translateZ(0); /* Force hardware acceleration */
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.doomer-bounce-up { transform: translateY(-40px) scale(0.99); }
+.doomer-bounce-down { transform: translateY(40px) scale(0.99); }
+
+/* --- VIDEO STYLING --- */
+.doomer-video {
+  position: absolute; top: 0; left: 0;
+  width: 100% !important; height: 100% !important;
+  background: #000; z-index: 1;
+  object-fit: contain !important; object-position: center !important;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+.doomer-fit-cover { object-fit: cover !important; }
+.doomer-fit-contain { object-fit: contain !important; }
+.doomer-noir { filter: grayscale(100%) !important; }
+
+/* --- BRAINROT MODE --- */
+.doomer-frame.brainrot-active .doomer-video {
+  position: relative !important;
+  height: 50% !important;
+  flex: 0 0 50% !important;
+}
+
+.doomer-brainrot-iframe {
+  width: 100%; height: 50%;
+  flex: 0 0 50%;
+  border: none; background: #000;
+  display: block; z-index: 1;
+  pointer-events: none; 
+  object-fit: cover;
+}
+
+/* High Z-Index Overlays for Split Screen */
+.doomer-frame.brainrot-active .doomer-vignette,
+.doomer-frame.brainrot-active .doomer-ui-inner,
+.doomer-frame.brainrot-active .doomer-mask,
+.doomer-frame.brainrot-active .doomer-play-icon,
+.doomer-frame.brainrot-active .doomer-speed-pill,
+.doomer-frame.brainrot-active .doomer-toast {
+  z-index: 10;
+}
+
+/* --- FLOATING BUTTON --- */
+.doomer-fab {
+  position: fixed; bottom: 30px; left: 30px;
+  background: #000; 
+  border: 2px solid #fff;
+  border-radius: 40px; 
+  padding: 10px 22px;
+  color: #fff;
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 800; font-size: 14px; letter-spacing: 1px;
+  cursor: pointer; z-index: 2147483646;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  opacity: 0; 
+  animation: doomer-fade 0.5s ease forwards 0.5s;
+  will-change: transform, opacity;
+}
+.doomer-fab:hover { transform: scale(1.05); background: #fff; color: #000; box-shadow: 0 0 25px rgba(255,255,255,0.6); }
+.doomer-fab svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* --- OVERLAYS & UI --- */
+.doomer-vignette {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.9) 100%);
+  z-index: 2; pointer-events: none;
+}
+.doomer-mask {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.3); backdrop-filter: blur(40px);
+  opacity: 0; z-index: 3; pointer-events: none; transition: opacity 0.2s;
+  will-change: opacity;
+}
+.doomer-blur-active { opacity: 1; }
+
+.doomer-toast {
+  position: absolute; top: 15%; left: 50%; transform: translateX(-50%) scale(0.9);
+  background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px);
+  padding: 10px 20px; border-radius: 30px;
+  color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0.5px;
+  display: flex; align-items: center; gap: 8px;
+  opacity: 0; transition: all 0.2s; pointer-events: none; z-index: 200;
+  border: 1px solid rgba(255,255,255,0.15);
+  will-change: opacity, transform;
+}
+.doomer-toast.visible { opacity: 1; transform: translateX(-50%) scale(1); }
+.doomer-toast svg { width: 18px; height: 18px; }
+
+.doomer-play-icon {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+  width: 70px; height: 70px;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+  border-radius: 50%; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; z-index: 200;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  will-change: opacity, transform;
+}
+.doomer-play-icon.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.doomer-play-icon svg { width: 32px; height: 32px; }
+
+.doomer-ui-inner {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 10; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: opacity 0.4s ease;
+  will-change: opacity;
+}
+.doomer-zen-hidden { opacity: 0 !important; pointer-events: none !important; }
+
+.doomer-header { padding: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: auto; }
+.doomer-counter {
+  background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px);
+  color: #ddd; padding: 6px 14px; border-radius: 18px; font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,0.08);
+}
+.doomer-close {
+  width: 36px; height: 36px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px);
+  border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: 0.2s; border: 1px solid rgba(255,255,255,0.08);
+}
+.doomer-close:hover { background: rgba(255, 255, 255, 0.25); transform: scale(1.05); }
+
+.doomer-time-controls {
+  position: absolute; top: 50%; left: 0; width: 100%; transform: translateY(-50%);
+  display: flex; justify-content: space-between; padding: 0 0px; pointer-events: none; z-index: 12;
+}
+.doomer-nav-btn {
+  width: 50px; height: 50px; background: rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 50%;
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; pointer-events: auto; transition: all 0.2s; opacity: 0; transform: scale(0.9);
+}
+.doomer-frame:hover .doomer-nav-btn { opacity: 1; transform: scale(1); }
+.doomer-nav-btn:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
+
+.doomer-dock {
+  position: absolute; right: -70px; bottom: 40px;
+  display: flex; flex-direction: column; gap: 16px;
+  z-index: 15; transition: opacity 0.4s ease; pointer-events: auto;
+}
+.doomer-dock-btn {
+  width: 50px; height: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 50%; color: #aaa;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s; backdrop-filter: blur(12px);
+}
+.doomer-dock-btn:hover { background: rgba(255, 255, 255, 0.25); color: #fff; transform: scale(1.1); }
+.doomer-dock-btn.active, .doomer-dock-btn.bookmarked {
+  background: #fff; color: #000; box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+.doomer-dock-btn.bookmarked svg { fill: #000; stroke: #000; }
+
+.doomer-progress-bg { 
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 14px; 
+  background: rgba(255,255,255,0.05); z-index: 20; 
+  cursor: pointer; pointer-events: auto; display: flex; align-items: flex-end; 
+}
+.doomer-progress-fill { 
+  height: 4px; width: 0%; background: #fff; 
+  box-shadow: 0 0 20px rgba(255,255,255,0.7); 
+  /* Removed transition for linear fills to prevent jitter in js loop */
+}
+.doomer-progress-bg:hover .doomer-progress-fill { height: 6px; }
+
+.doomer-speed-pill {
+  position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+  padding: 8px 16px; border-radius: 20px;
+  color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; gap: 6px;
+  opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 20;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.doomer-speed-pill.visible { opacity: 1; }
+.doomer-pulse-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: r-pulse 1s infinite; }
+@keyframes r-pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
