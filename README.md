@@ -1,100 +1,71 @@
-# DOOMER v29 💀
+# 💀 DOOMER v1.0
+**The Final Cinema Engine. Optimized for the Scroll.**
 
-**The final cinema engine.**
+> *“Made to control the brainrot.”*
 
-The modern web is absolutely cooked. You try to watch a tutorial or a movie, and you're bombarded with sidebar ads, toxic comments, and "recommended" trash trying to break your focus.
+![Version](https://img.shields.io/badge/Version-1.0.0-black?style=for-the-badge) ![Status](https://img.shields.io/badge/Status-Production_Ready-success?style=for-the-badge)
 
-**Doomer** aggressively hijacks the video player from the DOM, rips it out of the page, and forces a void-black cinema environment. It turns linear video into a vertical scroll feed so you can actually lock in.
-
-**No distractions. No bloat. Pure focus.** 🗿
-
----
-
-## ⚡ Key Features
-
-### 1. The Stage (Void Mode)
-We nuke the website's CSS and isolate the `<video>` element. It’s centered on a pure `#000000` background with a dynamic shadow glow. It’s just you and the content.
-
-### 2. Brainrot Mode 🧠
-Attention span fried? We got you.
-Click the **Brain** icon to split the viewport.
-* **Top:** Your main video (Lecture/Movie).
-* **Bottom:** Subway Surfers / Minecraft Parkour gameplay.
-* **Sync:** Pauses when you pause. Plays when you play. Keeps your dopamine receptors occupied so you don't tab out.
-
-### 3. Vertical Chunk Scrolling
-Traditional seek bars are boring. Doomer splits long videos into **30, 45, or 60-second chunks**.
-* **Scroll Down:** Go to the next chunk.
-* **Scroll Up:** Go back.
-* **Vibe:** Feels like scrolling TikTok, but you're actually watching a 3-hour documentary.
-
-### 4. Zen Mode 🤫
-For the true monks. When this is active:
-* **Play Video:** The UI, dock, and cursor vanish **instantly**.
-* **Pause Video:** The controls reappear.
-* Zero on-screen clutter while the content is moving.
-
-### 5. Noir Mode 🦅
-Applies a high-contrast grayscale filter to the video engine. Pure aesthetic. Looks distinct.
+**Doomer** is a high-performance Chrome Extension that overhauls the video consumption experience. It forces long-form content into short, loopable, dopamine-heavy segments, complete with split-screen "Brainrot Mode," dynamic lighting, and a gamified scrolling system.
 
 ---
 
-## 🎮 Control Scheme
+## ⚡ Features
 
-Mouse clicking is slow. Use the keyboard to maintain high APM.
+### 🎬 The Cinema Engine
+* **Loop Control:** Slice any video into 30s, 45s, or 60s loops.
+* **Zen Mode:** Auto-hides all UI when playback starts. Pure focus.
+* **Noir Mode:** Cinematic grayscale filter for that late-night aesthetic.
+* **Dynamic Shadow:** Ambilight-style glow that reacts to video colors in real-time (60FPS).
 
-| Key / Action | Result |
+### 🧠 Brainrot Suite
+* **Split Screen:** Automatically injects gameplay (Subway Surfers/Parkour) below your main video.
+* **Randomizer:** Shuffles the brainrot content on every swipe so it never gets stale.
+* **Optimization:** Zero lag overlay.
+
+### 🏆 Gamification System
+Track your doomscrolling addiction with visual rewards and tiers.
+* **5 Scrolls:** 🟣 *Getting Started* (Purple)
+* **10 Scrolls:** ❄️ *Warming Up* (Cold/Cyan)
+* **25 Scrolls:** 🔴 *Locked In* (Red)
+* **50 Scrolls:** 🔥 *On Fire* (Magma)
+* **100 Scrolls:** 🏆 *Century Club* (Gold)
+* **1000+ Scrolls:** 💎 *Ascended* (Premium Dark)
+
+---
+
+## 🎮 Controls
+
+| Action | Result |
 | :--- | :--- |
-| **Scroll Wheel** | Navigate Timeline (Next/Prev Chunk) |
-| **Arrow ↓** | Next Chunk (Bounce Animation) |
-| **Arrow ↑** | Previous Chunk |
-| **Arrow ← / →** | Precision Seek (±5s) |
-| **K** | Play / Pause |
-| **Hold Click** | **2x Speed** (Releases to 1x instantly) |
-| **Esc** | **Nuke it.** (Exits engine, restores DOM) |
+| **Scroll / Arrow Keys** | Next / Previous Chunk |
+| **Click** | Play / Pause |
+| **Double Tap** | Quick Skip (+/- 5s) |
+| **Hold Click** | 2x Speed (Fast Forward) |
+| **Alt + D** | Toggle Doomer Mode |
 
 ---
 
-## 🛠️ The Dock
+## 📦 Installation
 
-Located at the bottom right. Hover to reveal.
+Since this is a powerful, unpacked engine, install it via Developer Mode:
 
-* 🧠 **Brainrot:** Toggle the split-screen stimulation.
-* 🔁 **Loop:** Traps you in the current chunk. Great for analyzing a specific scene.
-* 🔖 **Bookmark:** Saves the exact timestamp to the extension memory.
-* 🔇 **Mute:** Kill the audio.
-* 🔗 **Share:** Copies a URL with the timestamp to your clipboard.
-
----
-
-## 📊 Stats Tracking
-
-We track your grind locally (stored in `chrome.storage`):
-* **Lifetime Scrolls:** How many chunks you've consumed.
-* **Time Watched:** Total minutes locked in.
-* **Sessions:** How many times you've activated the engine.
-
----
-
-## 🚀 Installation (Dev Mode)
-
-This isn't on the store. It's too powerful. Load it manually:
-
-1.  **Download** this repository and unzip it.
-2.  Open Chrome/Brave/Edge and navigate to `chrome://extensions`.
-3.  Toggle **Developer Mode** (Top right corner switch).
+1.  **Download/Clone** this repository.
+2.  Open Chrome and go to `chrome://extensions`.
+3.  Toggle **Developer Mode** (top right).
 4.  Click **Load Unpacked**.
 5.  Select the folder containing `manifest.json`.
-6.  Go to a site with a video (YouTube, Vimeo, etc.), pin the skull icon, and click **Activate**.
+6.  **Pin the extension** and refresh your video tab.
 
 ---
 
-### ⚠️ Technical Notes
-
-* **Performance:** The engine uses `requestAnimationFrame` and `will-change` CSS properties to ensure the overlay renders at 60FPS without lagging the video.
-* **Zen Logic:** The UI hiding logic is event-driven. It doesn't use timers anymore. If the video plays, the UI is gone. Immediate response.
+## 🛠 Tech Stack & Performance
+* **Architecture:** Vanilla JS (ES6+), Hardware Accelerated CSS3.
+* **Rendering:** Uses `requestAnimationFrame` for buttery smooth 60FPS UI updates.
+* **State Management:** Chrome Storage API for persistent stats and settings.
+* **Privacy:** 100% Client-side. No data collection.
 
 ---
 
-**Designed by Ayush.** 🗿🍷
-*Code optimized. Bloat removed. We move.*
+### 🎨 Credits
+**Designed & Engineered by Ayush.**
+*Est. 2026 |  India*

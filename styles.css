@@ -1,57 +1,84 @@
 /* =========================================
-   DOOMER ENGINE STYLESHEET v40 (Optimized)
+   DOOMER ENGINE STYLESHEET v1.0.0
    ========================================= */
 
-/* --- GLOBAL RESET --- */
+/* --- GLOBAL RESET & VARIABLES --- */
 .doomer-reset {
   box-sizing: border-box;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   margin: 0; padding: 0;
   -webkit-font-smoothing: antialiased;
   --shadow-str: 1;
+  --shadow-color: rgba(0,0,0,1);
 }
 
 /* --- CINEMA BACKDROP --- */
+/* Fixed overlay that covers the entire viewport */
 .doomer-backdrop {
   position: fixed; top: 0; left: 0;
   width: 100vw; height: 100vh;
   background: radial-gradient(circle at center, #1a1a1a 0%, #000000 95%);
-  z-index: 2147483647;
+  z-index: 2147483647; /* Max Z-Index to sit on top of everything */
   display: flex; justify-content: center; align-items: center;
   opacity: 0; 
   animation: doomer-fade 0.3s ease forwards;
-  will-change: opacity; /* GPU optimization */
+  will-change: opacity; /* GPU Hint */
 }
 @keyframes doomer-fade { to { opacity: 1; } }
 
 /* --- STAGE --- */
+/* The container that holds the frame. Width is dynamic via JS. */
 .doomer-stage {
   position: relative;
-  width: 550px; height: 92vh; max-height: 1000px;
+  width: var(--doomer-width, 600px); 
+  height: 92vh; max-height: 1000px;
   display: flex; justify-content: center; align-items: center;
-  transition: opacity 0.3s ease;
+  transition: width 0.3s ease, opacity 0.3s ease;
 }
-@media (max-height: 800px) { .doomer-stage { width: 480px; height: 90vh; } }
 
-/* --- FRAME --- */
+/* --- RESPONSIVE BREAKPOINTS --- */
+/* Mobile/Tablet optimization */
+@media (max-width: 768px) {
+  .doomer-stage { width: 100vw !important; height: 100vh !important; }
+  .doomer-frame { border-radius: 0 !important; border: none !important; }
+  .doomer-dock { right: 10px !important; bottom: 60px !important; }
+  .doomer-nav-btn { display: none !important; } /* Hidden on mobile to prevent clutter */
+}
+@media (max-height: 800px) { .doomer-stage { height: 90vh; } }
+
+/* --- MAIN FRAME --- */
+/* The rounded container holding the video */
 .doomer-frame {
   position: relative;
   width: 100%; height: 100%;
   background: #000;
   border-radius: 20px;
+  /* Dynamic Shadow based on video analysis or static config */
   box-shadow: 
     0 0 0 1px rgba(255,255,255,0.1),
-    0 40px 100px -10px rgba(0,0,0, calc(1 * var(--shadow-str)));
+    0 20px calc(60px * var(--shadow-str)) calc(10px * var(--shadow-str)) var(--shadow-color);
+  
   overflow: hidden;
   display: flex; flex-direction: column;
-  transform: translateZ(0); /* Force hardware acceleration */
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: transform;
+  transform: translateZ(0); 
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, box-shadow;
 }
+
+/* Scroll Bounce Animations */
 .doomer-bounce-up { transform: translateY(-40px) scale(0.99); }
 .doomer-bounce-down { transform: translateY(40px) scale(0.99); }
 
-/* --- VIDEO STYLING --- */
+/* --- GAMIFICATION ANIMATIONS --- */
+/* Gold flash on frame border when milestone reached */
+.doomer-flash-gold { animation: flash-gold 0.8s ease-out; }
+@keyframes flash-gold {
+  0% { box-shadow: 0 0 0 4px #FFD700, 0 0 50px rgba(255, 215, 0, 0.5); }
+  100% { box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 20px 60px var(--shadow-color); }
+}
+
+/* --- VIDEO ELEMENT --- */
+/* Forced styling to ensure video fits the frame */
 .doomer-video {
   position: absolute; top: 0; left: 0;
   width: 100% !important; height: 100% !important;
@@ -62,55 +89,45 @@
 }
 .doomer-fit-cover { object-fit: cover !important; }
 .doomer-fit-contain { object-fit: contain !important; }
-.doomer-noir { filter: grayscale(100%) !important; }
+.doomer-noir { filter: grayscale(100%) contrast(110%) !important; }
 
-/* --- BRAINROT MODE --- */
-.doomer-frame.brainrot-active .doomer-video {
-  position: relative !important;
-  height: 50% !important;
-  flex: 0 0 50% !important;
+/* --- BRAINROT MODE (Split Screen) --- */
+.doomer-frame.brainrot-active .doomer-video { 
+  position: relative !important; height: 50% !important; flex: 0 0 50% !important; 
+}
+.doomer-brainrot-iframe { 
+  width: 100%; height: 50%; flex: 0 0 50%; 
+  border: none; background: #000; display: block; 
+  z-index: 1; pointer-events: none; object-fit: cover; 
 }
 
-.doomer-brainrot-iframe {
-  width: 100%; height: 50%;
-  flex: 0 0 50%;
-  border: none; background: #000;
-  display: block; z-index: 1;
-  pointer-events: none; 
-  object-fit: cover;
-}
-
-/* High Z-Index Overlays for Split Screen */
+/* High Z-Index Overlays for Split Screen compatibility */
 .doomer-frame.brainrot-active .doomer-vignette,
 .doomer-frame.brainrot-active .doomer-ui-inner,
 .doomer-frame.brainrot-active .doomer-mask,
 .doomer-frame.brainrot-active .doomer-play-icon,
 .doomer-frame.brainrot-active .doomer-speed-pill,
-.doomer-frame.brainrot-active .doomer-toast {
+.doomer-frame.brainrot-active .doomer-toast,
+.doomer-frame.brainrot-active .doomer-gamify-toast {
   z-index: 10;
 }
 
-/* --- FLOATING BUTTON --- */
+/* --- FLOATING ACTION BUTTON --- */
 .doomer-fab {
   position: fixed; bottom: 30px; left: 30px;
-  background: #000; 
-  border: 2px solid #fff;
-  border-radius: 40px; 
-  padding: 10px 22px;
-  color: #fff;
+  background: #000; border: 2px solid #fff; border-radius: 40px; 
+  padding: 10px 22px; color: #fff;
   display: flex; align-items: center; gap: 8px;
   font-weight: 800; font-size: 14px; letter-spacing: 1px;
   cursor: pointer; z-index: 2147483646;
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  opacity: 0; 
-  animation: doomer-fade 0.5s ease forwards 0.5s;
-  will-change: transform, opacity;
+  opacity: 0; animation: doomer-fade 0.5s ease forwards 0.5s;
 }
 .doomer-fab:hover { transform: scale(1.05); background: #fff; color: #000; box-shadow: 0 0 25px rgba(255,255,255,0.6); }
 .doomer-fab svg { width: 18px; height: 18px; fill: currentColor; }
 
-/* --- OVERLAYS & UI --- */
+/* --- OVERLAYS --- */
 .doomer-vignette {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
   background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.9) 100%);
@@ -120,10 +137,10 @@
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0,0,0,0.3); backdrop-filter: blur(40px);
   opacity: 0; z-index: 3; pointer-events: none; transition: opacity 0.2s;
-  will-change: opacity;
 }
 .doomer-blur-active { opacity: 1; }
 
+/* --- TOAST NOTIFICATIONS (Standard) --- */
 .doomer-toast {
   position: absolute; top: 15%; left: 50%; transform: translateX(-50%) scale(0.9);
   background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px);
@@ -132,11 +149,36 @@
   display: flex; align-items: center; gap: 8px;
   opacity: 0; transition: all 0.2s; pointer-events: none; z-index: 200;
   border: 1px solid rgba(255,255,255,0.15);
-  will-change: opacity, transform;
 }
 .doomer-toast.visible { opacity: 1; transform: translateX(-50%) scale(1); }
 .doomer-toast svg { width: 18px; height: 18px; }
 
+/* --- GAMIFICATION PILL (Simple & Flat) --- */
+.doomer-gamify-toast {
+  position: absolute; top: 40px; left: 50%; transform: translateX(-50%) translateY(-20px);
+  padding: 6px 16px; border-radius: 6px;
+  font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+  opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  pointer-events: none; z-index: 201;
+  box-shadow: none; /* No shadow as requested */
+  background: #222; color: #fff; /* Fallback */
+}
+.doomer-gamify-toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* --- GAMIFICATION COLOR TIERS --- */
+.doomer-tier-purple { background: #8A2BE2; color: #fff; } /* 5 Scroll */
+.doomer-tier-cold { background: #00FFFF; color: #000; }   /* 10 Scroll */
+.doomer-tier-red { background: #FF0000; color: #fff; }     /* 25 Scroll */
+.doomer-tier-fire { background: linear-gradient(45deg, #FF4500, #FFD700); color: #fff; } /* 50 Scroll */
+.doomer-tier-gold { background: #FFD700; color: #000; }    /* 100 Scroll */
+/* Premium (100+): Dark gradient with Gold text */
+.doomer-tier-premium { 
+  background: linear-gradient(90deg, #090909, #1a1a1a); 
+  border: 1px solid #FFD700; 
+  color: #FFD700; 
+} 
+
+/* --- ICONS & CONTROLS --- */
 .doomer-play-icon {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
   width: 70px; height: 70px;
@@ -145,20 +187,20 @@
   display: flex; align-items: center; justify-content: center;
   opacity: 0; pointer-events: none; z-index: 200;
   transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  will-change: opacity, transform;
 }
 .doomer-play-icon.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .doomer-play-icon svg { width: 32px; height: 32px; }
 
+/* Zen Mode Hiding */
 .doomer-ui-inner {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
   z-index: 10; pointer-events: none;
   display: flex; flex-direction: column; justify-content: space-between;
   transition: opacity 0.4s ease;
-  will-change: opacity;
 }
 .doomer-zen-hidden { opacity: 0 !important; pointer-events: none !important; }
 
+/* Header & Counter */
 .doomer-header { padding: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: auto; }
 .doomer-counter {
   background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px);
@@ -171,6 +213,7 @@
 }
 .doomer-close:hover { background: rgba(255, 255, 255, 0.25); transform: scale(1.05); }
 
+/* Navigation Buttons */
 .doomer-time-controls {
   position: absolute; top: 50%; left: 0; width: 100%; transform: translateY(-50%);
   display: flex; justify-content: space-between; padding: 0 0px; pointer-events: none; z-index: 12;
@@ -184,6 +227,7 @@
 .doomer-frame:hover .doomer-nav-btn { opacity: 1; transform: scale(1); }
 .doomer-nav-btn:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
 
+/* Dock */
 .doomer-dock {
   position: absolute; right: -70px; bottom: 40px;
   display: flex; flex-direction: column; gap: 16px;
@@ -203,6 +247,7 @@
 }
 .doomer-dock-btn.bookmarked svg { fill: #000; stroke: #000; }
 
+/* Progress Bar */
 .doomer-progress-bg { 
   position: absolute; bottom: 0; left: 0; width: 100%; height: 14px; 
   background: rgba(255,255,255,0.05); z-index: 20; 
@@ -211,10 +256,10 @@
 .doomer-progress-fill { 
   height: 4px; width: 0%; background: #fff; 
   box-shadow: 0 0 20px rgba(255,255,255,0.7); 
-  /* Removed transition for linear fills to prevent jitter in js loop */
 }
 .doomer-progress-bg:hover .doomer-progress-fill { height: 6px; }
 
+/* Speed Pill */
 .doomer-speed-pill {
   position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
   background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);

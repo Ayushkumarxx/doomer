@@ -27,7 +27,7 @@
       .tooltip {
         display: none; position: absolute; top: 30px; right: 0;
         background: #111; padding: 14px; border-radius: 10px; border: 1px solid #333;
-        width: 250px; z-index: 200; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+        width: 260px; z-index: 200; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
       }
       .help-icon:hover .tooltip { display: block; }
       .tip-sec { margin-bottom: 12px; }
@@ -56,17 +56,30 @@
       .chip { flex: 1; text-align: center; padding: 8px 0; font-size: 12px; color: #666; cursor: pointer; border-radius: 8px; transition: 0.2s; }
       .chip.selected { background: #333; color: #fff; font-weight: 600; }
 
+      .section-lbl { 
+        font-size: 10px; color: #555; font-weight: 700; text-transform: uppercase; margin: 15px 0 5px 0; 
+        display: flex; justify-content: space-between; align-items: center;
+      }
+      
+      .reset-icon { 
+        cursor: pointer; color: #555; width: 14px; height: 14px; transition: 0.2s; 
+      }
+      .reset-icon svg { width: 100%; height: 100%; fill: currentColor; }
+      .reset-icon:hover { color: #fff; transform: rotate(90deg); }
+
       .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
       .label { font-size: 12px; color: #999; }
+      
       .switch { position: relative; width: 36px; height: 20px; }
       .switch input { opacity: 0; width: 0; height: 0; }
       .slider { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #222; border-radius: 20px; transition: 0.3s; }
       .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: #555; border-radius: 50%; transition: 0.3s; }
       input:checked + .slider { background-color: #fff; }
       input:checked + .slider:before { transform: translateX(16px); background-color: #000; }
+      
       .range { width: 100px; accent-color: #fff; cursor: pointer; height: 4px; background: #333; border-radius: 2px; }
-
-      #btn { width: 100%; padding: 14px; background: #fff; color: #000; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; font-size: 13px; margin-top: 10px; }
+      
+      #btn { width: 100%; padding: 14px; background: #fff; color: #000; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; font-size: 13px; margin-bottom: 20px; }
       #btn.active { background: #333; color: #fff; }
 
       .bm-section { margin-top: 25px; border-top: 1px solid #222; padding-top: 15px; }
@@ -90,35 +103,42 @@
         <div class="tooltip">
           
           <div class="tip-sec">
-            <div class="tip-title">Controls</div>
-            <div class="tip-row"><span>Scroll / &uarr; &darr;</span><span class="tip-key">Next/Prev Chunk</span></div>
+            <div class="tip-title">Navigation & Input</div>
+            <div class="tip-row"><span>Scroll / &uarr; &darr;</span><span class="tip-key">Next/Prev Loop</span></div>
             <div class="tip-row"><span>&larr; / &rarr;</span><span class="tip-key">Skip +/- 5s</span></div>
-            <div class="tip-row"><span>K / Click</span><span class="tip-key">Play / Pause</span></div>
+            <div class="tip-row"><span>Press K</span><span class="tip-key">Pause / Play</span></div>
+            <div class="tip-row"><span>Click</span><span class="tip-key">Play / Pause</span></div>
+            <div class="tip-row"><span>Double Tap</span><span class="tip-key">Quick Skip</span></div>
             <div class="tip-row"><span>Hold Click</span><span class="tip-key">2x Speed</span></div>
-            <div class="tip-row"><span>Esc</span><span class="tip-key">Exit</span></div>
           </div>
 
           <div class="tip-sec">
-            <div class="tip-title">Dock Interface</div>
-            <div class="tip-row"><span>Brain Icon</span><span class="tip-key">Brainrot Mode</span></div>
-            <div class="tip-row"><span>Loop Icon</span><span class="tip-key">Loop Segment</span></div>
+            <div class="tip-title">Dock Controls</div>
+            <div class="tip-row"><span>Fit Icon</span><span class="tip-key">Fill / Contain</span></div>
+            <div class="tip-row"><span>Brain Icon</span><span class="tip-key">Split Screen</span></div>
+            <div class="tip-row"><span>Loop Icon</span><span class="tip-key">Lock Segment</span></div>
             <div class="tip-row"><span>Save Icon</span><span class="tip-key">Bookmark</span></div>
-            <div class="tip-row"><span>Speaker</span><span class="tip-key">Mute/Unmute</span></div>
-            <div class="tip-row"><span>Share Icon</span><span class="tip-key">Copy Timestamp</span></div>
+            <div class="tip-row"><span>Share Icon</span><span class="tip-key">Copy Link</span></div>
           </div>
 
           <div class="tip-sec">
-            <div class="tip-title">Popup Settings</div>
-            <div class="tip-row"><span>Zen Mode</span><span class="tip-key">Hide UI (Show on Pause)</span></div>
-            <div class="tip-row"><span>Noir Mode</span><span class="tip-key">Grayscale Filter</span></div>
-            <div class="tip-row"><span>Fill Screen</span><span class="tip-key">Crop to Fill</span></div>
-            <div class="tip-row"><span>Shadow</span><span class="tip-key">Adjust Depth</span></div>
+            <div class="tip-title">Visuals & Modes</div>
+            <div class="tip-row"><span>Zen Mode</span><span class="tip-key">Auto-Hide UI</span></div>
+            <div class="tip-row"><span>Noir Mode</span><span class="tip-key">Grayscale</span></div>
+            <div class="tip-row"><span>Dyn. Shadow</span><span class="tip-key">Ambient Glow</span></div>
+            <div class="tip-row"><span>Gamify</span><span class="tip-key">Ranks & Flash</span></div>
           </div>
 
-          <div class="credits">Designed by Ayush</div>
+          <div class="credits">
+            <span style="display:block; margin-bottom:5px; font-weight:500; color:#777; font-size: 8px; letter-spacing: 0;">"Made to control the brainrot"</span>
+            Designed by Ayush
+          </div>
         </div>
       </div>
     </div>
+
+    <button id="btn">Activate</button>
+    <div id="err"></div>
 
     <div class="stats-card">
       <div class="share-btn" id="shareStats" title="Copy Stats">
@@ -130,16 +150,33 @@
       <div class="stat-item"><div class="stat-val" id="s-sess">0</div><div class="stat-lbl">Sessions</div></div>
     </div>
 
+    <div class="section-lbl">Loop Duration</div>
     <div class="chip-container">
       <div class="chip" data-val="30">30s</div>
       <div class="chip" data-val="45">45s</div>
       <div class="chip" data-val="60">60s</div>
     </div>
 
-    <div class="row">
-      <div class="label">Fill Screen</div>
-      <label class="switch"><input type="checkbox" id="crop" /><span class="slider"></span></label>
+    <div class="section-lbl">
+        <span>Visuals</span>
+        <div class="reset-icon" id="reset-visuals" title="Reset Visuals">
+          <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6 6 6 0 0 1-6 6 6 6 0 0 1-6-6H4a8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8z"/></svg>
+        </div>
     </div>
+    
+    <div class="row">
+        <div class="label">Dynamic Shadow</div>
+        <label class="switch"><input type="checkbox" id="shadowType" /><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="label">Shadow Intensity</div>
+      <input type="range" id="shadow" class="range" min="0" max="2" step="0.1" />
+    </div>
+    <div class="row">
+      <div class="label">Player Width</div>
+      <input type="range" id="width" class="range" min="350" max="800" step="10" />
+    </div>
+    
     <div class="row">
       <div class="label">Zen Mode</div>
       <label class="switch"><input type="checkbox" id="zen" /><span class="slider"></span></label>
@@ -148,17 +185,21 @@
       <div class="label">Noir Mode</div>
       <label class="switch"><input type="checkbox" id="noir" /><span class="slider"></span></label>
     </div>
+
+    <div class="section-lbl">Brain Rot & Fun</div>
+    <div class="row">
+      <div class="label">Random Brain Rot</div>
+      <label class="switch"><input type="checkbox" id="rotRandom" /><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="label">Gamification</div>
+      <label class="switch"><input type="checkbox" id="gamify" /><span class="slider"></span></label>
+    </div>
+
     <div class="row">
       <div class="label">Floating Button</div>
       <label class="switch"><input type="checkbox" id="fab" /><span class="slider"></span></label>
     </div>
-    <div class="row">
-      <div class="label">Shadow</div>
-      <input type="range" id="shadow" class="range" min="0" max="2" step="0.1" />
-    </div>
-
-    <button id="btn">Activate</button>
-    <div id="err"></div>
 
     <div class="bm-section">
       <div class="bm-title">Bookmarks</div>
